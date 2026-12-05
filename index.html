@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="pl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADBEX – Serwis, sprzedaż komputerów i wdrożenia WAPRO MAG / Subiekt GT</title>
+    <meta name="description" content="ADBEX Mroków – Profesjonalny serwis komputerowy, naprawa laptopów i PC, indywidualny dobór sprzętu oraz wdrożenia i obsługa systemów WAPRO MAG i Subiekt GT.">
+    <!-- Ładowanie Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Czcionka Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        slate: {
+                            850: '#151e2e',
+                            900: '#0f172a',
+                            950: '#090d16',
+                        },
+                        cyan: {
+                            450: '#00b4d8',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Subtelna siatka technologiczna w tle sekcji Hero */
+        .tech-grid {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(6, 182, 212, 0.07) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(6, 182, 212, 0.07) 1px, transparent 1px);
+        }
+        /* Płynne pojawianie się elementów przy filtrowaniu */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-cyan-500 selection:text-white">
+
+    <!-- ==================== NAWIGACJA (STICKY HEADER) ==================== -->
+    <header class="sticky top-0 z-50 bg-slate-950/95 backdrop-blur-md border-b border-slate-800 text-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo ADBEX -->
+                <a href="#" class="flex items-center space-x-3 group focus:outline-none">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center shadow-lg shadow-cyan-500/25 group-hover:scale-105 transition-transform">
+                        <!-- Ikona SVG procesora / laptopa -->
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="text-2xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white to-slate-300">ADBEX</span>
+                        <span class="block text-[11px] font-medium text-cyan-400 tracking-wider uppercase">Serwis • Sprzęt IT • Wdrożenia ERP</span>
+                    </div>
+                </a>
+
+                <!-- Nawigacja Desktop -->
+                <nav class="hidden lg:flex items-center space-x-7 text-sm font-medium text-slate-300">
+                    <a href="#o-nas" class="hover:text-cyan-400 transition-colors py-2">O nas</a>
+                    <a href="#uslugi" class="hover:text-cyan-400 transition-colors py-2">Usługi i wdrożenia</a>
+                    <a href="#sprzedaz" class="hover:text-cyan-400 transition-colors py-2">Sprzedaż sprzętu</a>
+                    <a href="#opinie" class="hover:text-cyan-400 transition-colors py-2">Opinie</a>
+                    <a href="#kontakt" class="hover:text-cyan-400 transition-colors py-2">Kontakt</a>
+                </nav>
+
+                <!-- Przyciski akcji w nagłówku (Desktop) -->
+                <div class="hidden md:flex items-center space-x-3">
+                    <a href="tel:+48514420030" class="flex items-center space-x-2 text-sm font-semibold text-slate-200 hover:text-cyan-400 px-3 py-2.5 rounded-xl border border-slate-700/80 hover:border-cyan-500/50 transition-all" title="Zadzwoń do serwisu ADBEX">
+                        <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                        </svg>
+                        <span>Zadzwoń: 514-420-030</span>
+                    </a>
+                    <a href="#kontakt" class="bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm px-4 py-2.5 rounded-xl shadow-lg shadow-cyan-500/20 transition-all transform hover:-translate-y-0.5">
+                        Dojazd i kontakt
+                    </a>
+                </div>
+
+                <!-- Przycisk menu mobilnego -->
+                <div class="flex items-center lg:hidden">
+                    <button id="mobile-menu-btn" type="button" class="p-3 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-cyan-500" aria-label="Otwórz menu">
+                        <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                        <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Mobilne (rozwijane) -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-slate-900 border-b border-slate-800 px-4 pt-2 pb-6 space-y-2">
+            <a href="#o-nas" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-cyan-400">O nas</a>
+            <a href="#uslugi" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-cyan-400">Usługi i wdrożenia</a>
+            <a href="#sprzedaz" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-cyan-400">Sprzedaż sprzętu</a>
+            <a href="#opinie" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-cyan-400">Opinie</a>
+            <a href="#kontakt" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-cyan-400">Kontakt</a>
+            <div class="pt-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <a href="tel:+48514420030" class="flex items-center justify-center space-x-2 py-3 px-4 rounded-xl bg-cyan-500 text-slate-950 font-bold">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                    </svg>
+                    <span>Zadzwoń: 514-420-030</span>
+                </a>
+                <a href="#kontakt" class="mobile-link flex items-center justify-center py-3 px-4 rounded-xl border border-slate-700 text-slate-200 font-semibold">
+                    Adres i mapa dojazdu
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== SEKCJA HERO ==================== -->
+    <section class="relative bg-slate-950 text-white overflow-hidden tech-grid">
+        <!-- Dekoracyjne poświaty w tle -->
+        <div class="absolute top-0 left-1/4 w-96 h-96 bg-cyan-500/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-blue-600/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 lg:py-28">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Lewa kolumna: Treść i CTA -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-slate-900 border border-cyan-500/30 text-cyan-400 text-xs sm:text-sm font-medium">
+                        <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+                        <span>SERWIS KOMPUTEROWY, SPRZEDAŻ I WDROŻENIA IT • MROKÓW</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+                        Profesjonalny serwis komputerowy, sprzedaż sprzętu i <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">wdrożenia systemów dla firm</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Szybka diagnostyka i naprawa laptopów oraz PC, indywidualny dobór sprzętu pod Twoje wymagania, a także kompleksowe wdrażanie i wsparcie programów magazynowo-sprzedażowych <strong>WAPRO MAG</strong> i <strong>Subiekt GT</strong>. Odwiedź nas w Mrokowie przy ul. Rejonowej 42B lok. 1.
+                    </p>
+
+                    <!-- Przyciski CTA -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="tel:+48514420030" class="w-full sm:w-auto inline-flex items-center justify-center px-7 py-4 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-bold text-base shadow-xl shadow-cyan-500/25 transition-all transform hover:-translate-y-0.5">
+                            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                            </svg>
+                            Zadzwoń: 514-420-030
+                        </a>
+                        <a href="#kontakt" class="w-full sm:w-auto inline-flex items-center justify-center px-7 py-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-base border border-slate-700 hover:border-cyan-500/50 transition-all">
+                            <svg class="w-5 h-5 mr-2 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            </svg>
+                            Sprawdź lokalizację i dojazd
+                        </a>
+                    </div>
+
+                    <!-- Liczniki zaufania -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-8 border-t border-slate-800/80">
+                        <div class="bg-slate-900/70 border border-slate-800 p-4 rounded-2xl flex items-center space-x-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center shrink-0">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                                </svg>
+                            </div>
+                            <div class="text-left">
+                                <div class="font-bold text-white text-sm sm:text-base">Indywidualna wycena</div>
+                                <div class="text-xs text-slate-400">Napraw i zestawów IT</div>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-900/70 border border-slate-800 p-4 rounded-2xl flex items-center space-x-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center shrink-0">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+                                </svg>
+                            </div>
+                            <div class="text-left">
+                                <div class="font-bold text-white text-sm sm:text-base">WAPRO MAG & Subiekt GT</div>
+                                <div class="text-xs text-slate-400">Wdrożenia i konfiguracja</div>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-900/70 border border-slate-800 p-4 rounded-2xl flex items-center space-x-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center shrink-0">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                </svg>
+                            </div>
+                            <div class="text-left">
+                                <div class="font-bold text-white text-sm sm:text-base">Lokalny punkt</div>
+                                <div class="text-xs text-slate-400">ul. Rejonowa 42B lok. 1</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Prawa kolumna: Wizualizacja stanowiska serwisowego / Karta statusu -->
+                <div class="lg:col-span-5">
+                    <div class="relative rounded-3xl bg-gradient-to-b from-slate-800 to-slate-900 p-1.5 border border-slate-700/80 shadow-2xl">
+                        <div class="bg-slate-950 rounded-2xl p-6 sm:p-8 space-y-6">
+                            <!-- Górny pasek okna diagnostycznego -->
+                            <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+                                <div class="flex items-center space-x-2">
+                                    <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                                    <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                                    <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                                    <span class="ml-2 text-xs font-mono text-slate-400">ADBEX_DIAGNOSTICS_v4.2</span>
+                                </div>
+                                <span class="px-2.5 py-1 text-xs font-semibold rounded-md bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                                    Serwis Aktywny
+                                </span>
+                            </div>
+
+                            <!-- Lista przykładowych realizacji na żywo -->
+                            <div class="space-y-4">
+                                <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 flex items-start justify-between">
+                                    <div class="flex items-start space-x-3">
+                                        <div class="p-2 rounded-lg bg-cyan-500/10 text-cyan-400 mt-0.5">
+                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                                            </svg>
+                                        </div>
+                                        <div>
+                                            <h3 class="text-sm font-bold text-white">Modernizacja Laptopa Biznesowego</h3>
+                                            <p class="text-xs text-slate-400 mt-0.5">Dysk SSD NVMe 1TB + 16GB RAM + czyszczenie</p>
+                                        </div>
+                                    </div>
+                                    <span class="text-xs font-semibold text-cyan-400 bg-cyan-950 px-2.5 py-1 rounded-lg">Gotowe</span>
+                                </div>
+
+                                <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 flex items-start justify-between">
+                                    <div class="flex items-start space-x-3">
+                                        <div class="p-2 rounded-lg bg-blue-500/10 text-blue-400 mt-0.5">
+                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
+                                            </svg>
+                                        </div>
+                                        <div>
+                                            <h3 class="text-sm font-bold text-white">Konserwacja PC Gaming</h3>
+                                            <p class="text-xs text-slate-400 mt-0.5">Pasta Thermal Grizzly + wymiana termopadów</p>
+                                        </div>
+                                    </div>
+                                    <span class="text-xs font-semibold text-emerald-400 bg-emerald-950 px-2.5 py-1 rounded-lg">-18°C</span>
+                                </div>
+
+                                <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 flex items-start justify-between">
+                                    <div class="flex items-start space-x-3">
+                                        <div class="p-2 rounded-lg bg-purple-500/10 text-purple-400 mt-0.5">
+                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+                                            </svg>
+                                        </div>
+                                        <div>
+                                            <h3 class="text-sm font-bold text-white">Wdrożenie WAPRO MAG / Subiekt GT</h3>
+                                            <p class="text-xs text-slate-400 mt-0.5">Konfiguracja bazy, stanowisk oraz drukarki fiskalnej</p>
+                                        </div>
+                                    </div>
+                                    <span class="text-xs font-semibold text-cyan-400 bg-cyan-950 px-2.5 py-1 rounded-lg">Wdrożono</span>
+                                </div>
+                            </div>
+
+                            <!-- Stopka karty -->
+                            <div class="pt-2 flex items-center justify-between text-xs text-slate-400 border-t border-slate-800">
+                                <span>Obsługa klientów indywidualnych i firm</span>
+                                <a href="tel:+48514420030" class="text-cyan-400 hover:underline font-semibold">Tel: 514-420-030 →</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SEKCJA O NAS / DLACZEGO ADBEX ==================== -->
+    <section id="o-nas" class="py-16 md:py-24 bg-white border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-6 space-y-6">
+                    <span class="text-cyan-600 font-bold text-sm uppercase tracking-wider">O firmie ADBEX – Mroków</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 leading-tight">
+                        Kompleksowe wsparcie sprzętowe oraz oprogramowanie dla Twojej firmy
+                    </h2>
+                    <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+                        W <strong>ADBEX</strong> w Mrokowie łączymy klasyczny serwis komputerowy (naprawy laptopów i komputerów PC oraz sprzedaż sprzętu dopasowanego indywidualnie) ze specjalistycznym wsparciem oprogramowania biznesowego.
+                    </p>
+                    <p class="text-slate-600 text-base leading-relaxed">
+                        Pomagamy lokalnym przedsiębiorcom i sklepom w sprawnym <strong>wdrażaniu, konfiguracji oraz bieżącej obsłudze programów magazynowo-sprzedażowych WAPRO MAG i Subiekt GT</strong>. Każdą naprawę, zestaw komputerowy oraz wdrożenie wyceniamy indywidualnie pod Twoje realne potrzeby.
+                    </p>
+
+                    <div class="grid grid-cols-2 gap-4 pt-2">
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+                            <div class="text-xl sm:text-2xl font-extrabold text-cyan-600">Sprzęt + ERP</div>
+                            <div class="text-sm font-medium text-slate-700 mt-1">Serwis komputerów oraz wdrożenia WAPRO MAG i Subiekt GT</div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+                            <div class="text-xl sm:text-2xl font-extrabold text-slate-900">100%</div>
+                            <div class="text-sm font-medium text-slate-700 mt-1">Indywidualnego podejścia i przejrzystej wyceny</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4 filary ADBEX -->
+                <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-cyan-500/40 hover:shadow-lg transition-all">
+                        <div class="w-12 h-12 rounded-xl bg-cyan-500/10 text-cyan-600 flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Rzetelna diagnoza i indywidualna wycena</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Każdą usterkę analizujemy indywidualnie, przedstawiając koszty i czas realizacji przed rozpoczęciem prac.
+                        </p>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-cyan-500/40 hover:shadow-lg transition-all">
+                        <div class="w-12 h-12 rounded-xl bg-blue-500/10 text-blue-600 flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Wdrożenia WAPRO MAG i Subiekt GT</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Kompleksowa instalacja, konfiguracja stanowisk, integracja z kasami i drukarkami fiskalnymi oraz wsparcie dla firm.
+                        </p>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-cyan-500/40 hover:shadow-lg transition-all">
+                        <div class="w-12 h-12 rounded-xl bg-indigo-500/10 text-indigo-600 flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Indywidualny dobór sprzętu</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Dobieramy sprzęt nowy, poleasingowy oraz podzespoły dokładnie pod Twój budżet i oczekiwania.
+                        </p>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-cyan-500/40 hover:shadow-lg transition-all">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Lokalny punkt w Mrokowie</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Bezpośredni kontakt z serwisantem na miejscu przy ul. Rejonowej 42B lok. 1 lub dojazd na wdrożenie do firmy.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SEKCJA USŁUGI SERWISOWE I WDROŻENIA ==================== -->
+    <section id="uslugi" class="py-16 md:py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14 space-y-4">
+                <span class="text-cyan-600 font-bold text-sm uppercase tracking-wider">Kompleksowe wsparcie techniczne i biznesowe</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">Usługi serwisowe i wdrożenia IT</h2>
+                <p class="text-slate-600 text-base sm:text-lg">
+                    Naprawiamy sprzęt wszystkich wiodących producentów, składamy zestawy PC na zamówienie oraz wdrażamy systemy sprzedażowo-magazynowe WAPRO MAG i Subiekt GT.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                <!-- Karta 1: Naprawa laptopów -->
+                <div class="bg-white rounded-2xl p-7 border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-cyan-500/40 transition-all flex flex-col justify-between group">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-slate-900 text-cyan-400 flex items-center justify-center mb-6 group-hover:bg-cyan-500 group-hover:text-slate-950 transition-colors">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">Naprawa laptopów</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                            Wymiana matryc, klawiatur, gniazd zasilania, zawiasów, układów chłodzenia oraz naprawa płyt głównych i po zalaniu.
+                        </p>
+                    </div>
+                    <a href="tel:+48514420030" class="inline-flex items-center text-sm font-bold text-cyan-600 hover:text-cyan-700 pt-3 border-t border-slate-100">
+                        Zapytaj telefonicznie: 514-420-030 →
+                    </a>
+                </div>
+
+                <!-- Karta 2: Serwis komputerów PC -->
+                <div class="bg-white rounded-2xl p-7 border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-cyan-500/40 transition-all flex flex-col justify-between group">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-slate-900 text-cyan-400 flex items-center justify-center mb-6 group-hover:bg-cyan-500 group-hover:text-slate-950 transition-colors">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">Serwis komputerów PC</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                            Diagnostyka usterek sprzętowych, wymiana podzespołów, składanie zestawów na zamówienie oraz optymalizacja pracy systemu.
+                        </p>
+                    </div>
+                    <a href="tel:+48514420030" class="inline-flex items-center text-sm font-bold text-cyan-600 hover:text-cyan-700 pt-3 border-t border-slate-100">
+                        Zapytaj telefonicznie: 514-420-030 →
+                    </a>
+                </div>
+
+                <!-- Karta 3: Wdrożenia WAPRO MAG i Subiekt GT (WYRÓŻNIONA) -->
+                <div class="relative bg-gradient-to-b from-slate-900 to-slate-950 text-white rounded-2xl p-7 border-2 border-cyan-500/70 shadow-lg hover:shadow-xl hover:border-cyan-400 transition-all flex flex-col justify-between group">
+                    <span class="absolute top-5 right-5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-cyan-500 text-slate-950 uppercase tracking-wide">
+                        Dla Firm
+                    </span>
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-cyan-500/15 text-cyan-400 border border-cyan-500/30 flex items-center justify-center mb-6 group-hover:bg-cyan-500 group-hover:text-slate-950 transition-colors">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Wdrożenia WAPRO MAG i Subiekt GT</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-5">
+                            Kompleksowa instalacja, konfiguracja stanowisk i baz danych, integracja urządzeń (drukarki fiskalne, czytniki kodów) oraz bieżące wsparcie i szkolenie z obsługi systemów WAPRO MAG oraz Subiekt GT.
+                        </p>
+                    </div>
+                    <a href="tel:+48514420030" class="inline-flex items-center text-sm font-bold text-cyan-400 hover:text-cyan-300 pt-3 border-t border-slate-800">
+                        Zapytaj telefonicznie: 514-420-030 →
+                    </a>
+                </div>
+
+                <!-- Karta 4: Czyszczenie i konserwacja -->
+                <div class="bg-white rounded-2xl p-7 border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-cyan-500/40 transition-all flex flex-col justify-between group">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-slate-900 text-cyan-400 flex items-center justify-center mb-6 group-hover:bg-cyan-500 group-hover:text-slate-950 transition-colors">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">Czyszczenie i konserwacja</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                            Dokładne czyszczenie układów chłodzenia, wymiana past termoprzewodzących oraz termopadów, redukcja temperatur i głośnej pracy.
+                        </p>
+                    </div>
+                    <a href="tel:+48514420030" class="inline-flex items-center text-sm font-bold text-cyan-600 hover:text-cyan-700 pt-3 border-t border-slate-100">
+                        Zapytaj telefonicznie: 514-420-030 →
+                    </a>
+                </div>
+
+                <!-- Karta 5: Instalacja systemów i oprogramowania -->
+                <div class="bg-white rounded-2xl p-7 border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-cyan-500/40 transition-all flex flex-col justify-between group">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-slate-900 text-cyan-400 flex items-center justify-center mb-6 group-hover:bg-cyan-500 group-hover:text-slate-950 transition-colors">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">Instalacja systemów i oprogramowania</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                            Instalacja i konfiguracja systemów Windows, sterowników, pakietów biurowych, oprogramowania antywirusowego oraz migracja danych na nowy sprzęt.
+                        </p>
+                    </div>
+                    <a href="tel:+48514420030" class="inline-flex items-center text-sm font-bold text-cyan-600 hover:text-cyan-700 pt-3 border-t border-slate-100">
+                        Zapytaj telefonicznie: 514-420-030 →
+                    </a>
+                </div>
+
+                <!-- Karta 6: Modernizacja i przyspieszanie sprzętu -->
+                <div class="bg-white rounded-2xl p-7 border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-cyan-500/40 transition-all flex flex-col justify-between group">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-slate-900 text-cyan-400 flex items-center justify-center mb-6 group-hover:bg-cyan-500 group-hover:text-slate-950 transition-colors">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">Modernizacja i przyspieszanie sprzętu</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                            Dobór i montaż szybkich dysków SSD NVMe, rozbudowa pamięci RAM oraz wymiana podzespołów dopasowana indywidualnie do budżetu.
+                        </p>
+                    </div>
+                    <a href="tel:+48514420030" class="inline-flex items-center text-sm font-bold text-cyan-600 hover:text-cyan-700 pt-3 border-t border-slate-100">
+                        Zapytaj telefonicznie: 514-420-030 →
+                    </a>
+                </div>
+            </div>
+
+            <!-- Baner informacyjny pod siatką usług -->
+            <div class="mt-10 p-6 sm:p-7 rounded-2xl bg-white border border-slate-200 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+                <div class="flex items-start space-x-4">
+                    <div class="w-12 h-12 rounded-xl bg-cyan-500/10 text-cyan-600 flex items-center justify-center shrink-0 mt-0.5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="text-base sm:text-lg font-bold text-slate-900">Indywidualna wycena oraz wdrożenia na miejscu u klienta</h3>
+                        <p class="text-sm text-slate-600 mt-1 leading-relaxed">
+                            Każdą usługę serwisową wyceniamy indywidualnie po diagnostyce. Wdrożenia i konfigurację programów <strong>WAPRO MAG</strong> oraz <strong>Subiekt GT</strong> realizujemy zarówno w naszym punkcie w Mrokowie, jak i bezpośrednio w siedzibie Twojej firmy.
+                        </p>
+                    </div>
+                </div>
+                <a href="tel:+48514420030" class="w-full md:w-auto shrink-0 px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-cyan-500 text-white hover:text-slate-950 font-bold text-sm transition-colors inline-flex items-center justify-center space-x-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                    </svg>
+                    <span>Zadzwoń: 514-420-030</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SEKCJA SPRZEDAŻ SPRZĘTU ==================== -->
+    <section id="sprzedaz" class="py-16 md:py-24 bg-white border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
+                <div class="space-y-3 max-w-2xl">
+                    <span class="text-cyan-600 font-bold text-sm uppercase tracking-wider">Indywidualny dobór i konfiguracja</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">Sprzedaż Sprzętu Komputerowego</h2>
+                    <p class="text-slate-600 text-base">
+                        Nie korzystamy z gotowych automatów – każdy laptop i komputer PC dobieramy oraz konfigurujemy <strong>indywidualnie pod Twój budżet i zastosowanie</strong> (praca biurowa, dom, nauka, gaming czy programy specjalistyczne).
+                    </p>
+                </div>
+
+                <!-- Przyciski filtrowania kategorii -->
+                <div class="flex flex-wrap gap-2" id="product-filters">
+                    <button type="button" data-filter="all" class="filter-btn active px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-900 text-white shadow-sm transition-all">
+                        Wszystkie
+                    </button>
+                    <button type="button" data-filter="laptopy" class="filter-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+                        Laptopy
+                    </button>
+                    <button type="button" data-filter="komputery" class="filter-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+                        Komputery PC
+                    </button>
+                    <button type="button" data-filter="akcesoria" class="filter-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+                        Akcesoria
+                    </button>
+                </div>
+            </div>
+
+            <!-- Wyróżniona belka o indywidualnym doborze sprzętu -->
+            <div class="mb-10 p-5 sm:p-6 rounded-2xl bg-slate-900 text-white border border-slate-800 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                <div class="flex items-start space-x-4">
+                    <div class="w-11 h-11 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center shrink-0 mt-0.5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="text-base sm:text-lg font-bold text-white">Szukasz konkretnego modelu lub zestawu pod swój budżet?</h3>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-0.5">
+                            Zadzwoń lub odwiedź nas w Mrokowie – przygotujemy dla Ciebie indywidualną propozycję nowego lub poleasingowego urządzenia gotowego do pracy od pierwszego uruchomienia.
+                        </p>
+                    </div>
+                </div>
+                <a href="tel:+48514420030" class="w-full md:w-auto text-center shrink-0 px-5 py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm transition-colors inline-flex items-center justify-center space-x-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                    </svg>
+                    <span>Zadzwoń: 514-420-030</span>
+                </a>
+            </div>
+
+            <!-- Siatka przykładowych kart ofertowych -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7" id="products-grid">
+                
+                <!-- Karta 1: Laptop biznesowy poleasingowy -->
+                <div class="product-card bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden flex flex-col justify-between hover:shadow-xl hover:border-cyan-500/40 transition-all" data-category="laptopy">
+                    <div>
+                        <div class="relative bg-gradient-to-br from-slate-800 to-slate-950 p-6 h-48 flex items-center justify-center">
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-bold bg-cyan-500 text-slate-950">Poleasingowy Klasa A+</span>
+                            <svg class="w-24 h-24 text-cyan-400/90" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                            </svg>
+                        </div>
+                        <div class="p-6">
+                            <div class="text-xs font-semibold text-cyan-600 uppercase tracking-wider mb-1">Laptopy Biznesowe</div>
+                            <h3 class="text-xl font-bold text-slate-900 mb-2">Laptop Biznesowy 14" (ThinkPad / Latitude / EliteBook)</h3>
+                            <p class="text-sm text-slate-600 mb-4">
+                                Wytrzymałe modele klasy biznesowej po pełnym przeglądzie serwisowym. Konfigurujemy pojemność dysku SSD oraz pamięci RAM indywidualnie pod Twoje potrzeby.
+                            </p>
+                            <ul class="space-y-1.5 text-xs text-slate-700 mb-6">
+                                <li class="flex items-center"><span class="w-1.5 h-1.5 rounded-full bg-cyan-500 mr-2"></span>Procesory Intel Core i5 / i7 lub AMD Ryzen</li>
+                                <li class="flex items-center"><span class="w-1.5 h-1.5 rounded-full bg-cyan-500 mr-2"></span>Indywidualny dobór RAM (8 / 16 / 32 GB) i SSD</li>
+                                <li class="flex items-center"><span class="w-1.5 h-1.5 rounded-full bg-cyan-500 mr-2"></span>Zainstalowany system Windows + Gwarancja</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-3 border-t border-slate-200/80 flex items-center justify-between gap-2">
+                        <div>
+                            <span class="text-xs text-slate-500 block">Dobór i wycena</span>
+                            <span class="text-sm font-extrabold text-slate-900">Indywidualnie</span>
+                        </div>
+                        <a href="tel:+48514420030" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-cyan-500 text-white hover:text-slate-950 text-xs sm:text-sm font-bold transition-colors inline-flex items-center space-x-1.5">
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                            </svg>
+                            <span>Zapytaj o dostępność: 514-420-030</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Karta 2: Nowy Laptop Uniwersalny / Biurowy -->
+                <div class="product-card bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden flex flex-col justify-between hover:shadow-xl hover:border-cyan-500/40 transition-all" data-category="laptopy">
+                    <div>
+                        <div class="relative bg-gradient-to-br from-slate-800 to-slate-950 p-6 h-48 flex items-center justify-center">
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-bold bg-emerald-500 text-slate-950">Nowy z gwarancją</span>
+                            <svg class="w-24 h-24 text-blue-400/90" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 18h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                            </svg>
+                        </div>
+                        <div class="p-6">
+                            <div class="text-xs font-semibold text-cyan-600 uppercase tracking-wider mb-1">Laptopy Nowe</div>
+                            <h3 class="text-xl font-bold text-slate-900 mb-2">Nowe Laptopy do Domu, Biura i Nauki</h3>
+                            <p class="text-sm text-slate-600 mb-4">
+                                Pomagamy wybrać najlepszy nowy laptop w zakładanym budżecie, bez przepłacania za zbędne dodatki. Przygotowujemy sprzęt w pełni do pracy przed wydaniem.
+                            </p>
+                            <ul class="space-y-1.5 text-xs text-slate-700 mb-6">
+                                <li class="flex items-center"><span class="w-1.5 h-1.5 rounded-full bg-cyan-500 mr-2"></span>Przekątne 14", 15.6" oraz 17.3"</li>
+                                <li class="flex items-center"><span class="w-1.5 h-1.5 rounded-full bg-cyan-500 mr-2"></span>Pełna konfiguracja startowa i przeniesienie danych</li>
+                                <li class="flex items-center"><span class="w-1.5 h-1.5 rounded-full bg-cyan-500 mr-2"></span>Doradztwo pod kątem trwałości i wydajności</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-3 border-t border-slate-200/80 flex items-center justify-between gap-2">
+                        <div>
+                            <span class="text-xs text-slate-500 block">Dobór i wycena</span>
+                            <span class="text-sm font-extrabold text-slate-900">Indywidualnie</span>
+                        </div>
+                        <a href="tel:+48514420030" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-cyan-500 text-white hover:text-slate-950 text-xs sm:text-sm font-bold transition-colors inline-flex items-center space-x-1.5">
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                            </svg>
+                            <span>Zapytaj o dostępność: 514-420-030</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Karta 3: Komputer Stacjonarny PC / Gamingowy -->
+                <div class="product-card bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden flex flex-col justify-between hover:shadow-xl hover:border-cyan-500/40 transition-all" data-category="komputery">
+                    <div>
+                        <div class="relative bg-gradient-to-br from-slate-800 to-slate-950 p-6 h-48 flex items-center justify-center">
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-bold bg-purple-500 text-white">Składany na zamówienie</span>
+                            <svg class="w-24 h-24 text-purple-400/90" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"></path>
+                            </svg>
+                        </div>
+                        <div class="p-6">
+                            <div class="text-xs font-semibold text-cyan-600 uppercase tracking-wider mb-1">Komputery Stacjonarne</div>
+                            <h3 class="text-xl font-bold text-slate-900 mb-2">Zestawy PC Gaming & Stacje Robocze</h3>
+                            <p class="text-sm text-slate-600 mb-4">
+                                Projektujemy i składamy komputery stacjonarne z dobranych podzespołów pod gry, montaż wideo, grafikę 3D lub pracę biurową.
+                            </p>
+                            <ul class="space-y-1.5 text-xs text-slate-700 mb-6">
+                                <li class="flex items-center"><span class="w-1.5 h-1.5 rounded-full bg-cyan-500 mr-2"></span>Indywidualna specyfikacja pod konkretny budżet</li>
+                                <li class="flex items-center"><span class="w-1.5 h-1.5 rounded-full bg-cyan-500 mr-2"></span>Estetyczny montaż i testy obciążeniowe</li>
+                                <li class="flex items-center"><span class="w-1.5 h-1.5 rounded-full bg-cyan-500 mr-2"></span>Aktualizacja BIOS i instalacja sterowników</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-3 border-t border-slate-200/80 flex items-center justify-between gap-2">
+                        <div>
+                            <span class="text-xs text-slate-500 block">Konfiguracja</span>
+                            <span class="text-sm font-extrabold text-slate-900">Indywidualnie</span>
+                        </div>
+                        <a href="tel:+48514420030" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-cyan-500 text-white hover:text-slate-950 text-xs sm:text-sm font-bold transition-colors inline-flex items-center space-x-1.5">
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                            </svg>
+                            <span>Zapytaj o dostępność: 514-420-030</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Karta 4: Komputer Biurowy Poleasingowy SFF / Tiny -->
+                <div class="product-card bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden flex flex-col justify-between hover:shadow-xl hover:border-cyan-500/40 transition-all" data-category="komputery">
+                    <div>
+                        <div class="relative bg-gradient-to-br from-slate-800 to-slate-950 p-6 h-48 flex items-center justify-center">
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-bold bg-cyan-500 text-slate-950">Idealny do firmy</span>
+                            <svg class="w-24 h-24 text-cyan-400/90" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"></path>
+                            </svg>
+                        </div>
+                        <div class="p-6">
+                            <div class="text-xs font-semibold text-cyan-600 uppercase tracking-wider mb-1">Komputery Stacjonarne</div>
+                            <h3 class="text-xl font-bold text-slate-900 mb-2">Komputery Biurowe Mini PC / SFF</h3>
+                            <p class="text-sm text-slate-600 mb-4">
+                                Ciche, kompaktowe jednostki poleasingowe (Dell OptiPlex, Lenovo ThinkCentre, HP ProDesk) idealne do biura, księgowości i domu.
+                            </p>
+                            <ul class="space-y-1.5 text-xs text-slate-700 mb-6">
+                                <li class="flex items-center"><span class="w-1.5 h-1.5 rounded-full bg-cyan-500 mr-2"></span>Procesory Intel Core i5 / i7</li>
+                                <li class="flex items-center"><span class="w-1.5 h-1.5 rounded-full bg-cyan-500 mr-2"></span>Rozbudowa dysku SSD i RAM według wymagań</li>
+                                <li class="flex items-center"><span class="w-1.5 h-1.5 rounded-full bg-cyan-500 mr-2"></span>Oryginalny system Windows Pro gotowy do pracy</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-3 border-t border-slate-200/80 flex items-center justify-between gap-2">
+                        <div>
+                            <span class="text-xs text-slate-500 block">Dobór i wycena</span>
+                            <span class="text-sm font-extrabold text-slate-900">Indywidualnie</span>
+                        </div>
+                        <a href="tel:+48514420030" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-cyan-500 text-white hover:text-slate-950 text-xs sm:text-sm font-bold transition-colors inline-flex items-center space-x-1.5">
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                            </svg>
+                            <span>Zapytaj o dostępność: 514-420-030</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Karta 5: Dyski SSD i Pamięci RAM -->
+                <div class="product-card bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden flex flex-col justify-between hover:shadow-xl hover:border-cyan-500/40 transition-all" data-category="akcesoria">
+                    <div>
+                        <div class="relative bg-gradient-to-br from-slate-800 to-slate-950 p-6 h-48 flex items-center justify-center">
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-bold bg-amber-400 text-slate-950">Podzespoły</span>
+                            <svg class="w-24 h-24 text-amber-400/90" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"></path>
+                            </svg>
+                        </div>
+                        <div class="p-6">
+                            <div class="text-xs font-semibold text-cyan-600 uppercase tracking-wider mb-1">Podzespoły Bazowe</div>
+                            <h3 class="text-xl font-bold text-slate-900 mb-2">Dyski SSD NVMe / SATA i Pamięci RAM</h3>
+                            <p class="text-sm text-slate-600 mb-4">
+                                Markowe nośniki SSD (Kingston, Samsung, Crucial, Lexar) oraz moduły pamięci RAM DDR3/DDR4/DDR5 do laptopów i komputerów stacjonarnych.
+                            </p>
+                            <ul class="space-y-1.5 text-xs text-slate-700 mb-6">
+                                <li class="flex items-center"><span class="w-1.5 h-1.5 rounded-full bg-cyan-500 mr-2"></span>Dobór odpowiedniego standardu pod konkretny model</li>
+                                <li class="flex items-center"><span class="w-1.5 h-1.5 rounded-full bg-cyan-500 mr-2"></span>Możliwość montażu i klonowania systemu w serwisie</li>
+                                <li class="flex items-center"><span class="w-1.5 h-1.5 rounded-full bg-cyan-500 mr-2"></span>Sprawdzeni producenci i pełna gwarancja</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-3 border-t border-slate-200/80 flex items-center justify-between gap-2">
+                        <div>
+                            <span class="text-xs text-slate-500 block">Dobór części</span>
+                            <span class="text-sm font-extrabold text-slate-900">Indywidualnie</span>
+                        </div>
+                        <a href="tel:+48514420030" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-cyan-500 text-white hover:text-slate-950 text-xs sm:text-sm font-bold transition-colors inline-flex items-center space-x-1.5">
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                            </svg>
+                            <span>Zapytaj o dostępność: 514-420-030</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Karta 6: Zasilacze, Baterie i Peryferia -->
+                <div class="product-card bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden flex flex-col justify-between hover:shadow-xl hover:border-cyan-500/40 transition-all" data-category="akcesoria">
+                    <div>
+                        <div class="relative bg-gradient-to-br from-slate-800 to-slate-950 p-6 h-48 flex items-center justify-center">
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-bold bg-cyan-500 text-slate-950">Akcesoria IT</span>
+                            <svg class="w-24 h-24 text-emerald-400/90" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                            </svg>
+                        </div>
+                        <div class="p-6">
+                            <div class="text-xs font-semibold text-cyan-600 uppercase tracking-wider mb-1">Akcesoria i Zasilanie</div>
+                            <h3 class="text-xl font-bold text-slate-900 mb-2">Zasilacze, Baterie, Myszy i Klawiatury</h3>
+                            <p class="text-sm text-slate-600 mb-4">
+                                Oryginalne i certyfikowane ładowarki do laptopów, zasilacze ATX, baterie, torby, przewody HDMI/USB-C oraz peryferia komputerowe.
+                            </p>
+                            <ul class="space-y-1.5 text-xs text-slate-700 mb-6">
+                                <li class="flex items-center"><span class="w-1.5 h-1.5 rounded-full bg-cyan-500 mr-2"></span>Dobór ładowarki na miejscu pod konkretny laptop</li>
+                                <li class="flex items-center"><span class="w-1.5 h-1.5 rounded-full bg-cyan-500 mr-2"></span>Zasilacze USB-C Power Delivery oraz klasyczne wtyki</li>
+                                <li class="flex items-center"><span class="w-1.5 h-1.5 rounded-full bg-cyan-500 mr-2"></span>Klawiatury, myszy, stacje dokujące i routery</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-3 border-t border-slate-200/80 flex items-center justify-between gap-2">
+                        <div>
+                            <span class="text-xs text-slate-500 block">Dobór akcesoriów</span>
+                            <span class="text-sm font-extrabold text-slate-900">Indywidualnie</span>
+                        </div>
+                        <a href="tel:+48514420030" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-cyan-500 text-white hover:text-slate-950 text-xs sm:text-sm font-bold transition-colors inline-flex items-center space-x-1.5">
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                            </svg>
+                            <span>Zapytaj o dostępność: 514-420-030</span>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SEKCJA OPINIE KLIENTÓW ==================== -->
+    <section id="opinie" class="py-16 md:py-24 bg-slate-50 border-t border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                <div>
+                    <span class="text-cyan-600 font-bold text-sm uppercase tracking-wider">Opinie z wizytówki Google</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-1">Opinie o serwisie ADBEX</h2>
+                </div>
+                <div class="inline-flex items-center space-x-3 bg-white px-5 py-3 rounded-2xl border border-slate-200 shadow-sm">
+                    <div class="flex text-amber-400">
+                        <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                    </div>
+                    <span class="text-sm font-bold text-slate-900">Ocena 5.0 / 5.0</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+                <!-- Opinia 1 -->
+                <div class="bg-white p-7 rounded-2xl border border-slate-200/90 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex text-amber-400 mb-4">
+                            ★★★★★
+                        </div>
+                        <p class="text-slate-700 text-sm leading-relaxed mb-6">
+                            „Oddałem laptopa, który strasznie się przegrzewał i wyłączał podczas pracy. W ADBEX tego samego dnia dostałem diagnozę i wycenę, a następnego dnia sprzęt wrócił wyczyszczony, cichy i wyraźnie szybszy. Pełen profesjonalizm i uczciwe podejście.”
+                        </p>
+                    </div>
+                    <div class="flex items-center space-x-3 pt-4 border-t border-slate-100">
+                        <div class="w-10 h-10 rounded-full bg-cyan-600 text-white font-bold flex items-center justify-center text-sm">MK</div>
+                        <div>
+                            <div class="text-sm font-bold text-slate-900">Marek Kowalski</div>
+                            <div class="text-xs text-slate-500">Konserwacja i modernizacja laptopa</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Opinia 2 -->
+                <div class="bg-white p-7 rounded-2xl border border-slate-200/90 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex text-amber-400 mb-4">
+                            ★★★★★
+                        </div>
+                        <p class="text-slate-700 text-sm leading-relaxed mb-6">
+                            „Kupiłam w ADBEX poleasingowego laptopa biznesowego do pracy biurowej. Świetne doradztwo bez naciągania na droższe modele, wszystko skonfigurowane na miejscu, a moje dane ze starego komputera zostały bezpiecznie przeniesione. Gorąco polecam!”
+                        </p>
+                    </div>
+                    <div class="flex items-center space-x-3 pt-4 border-t border-slate-100">
+                        <div class="w-10 h-10 rounded-full bg-slate-800 text-cyan-400 font-bold flex items-center justify-center text-sm">AN</div>
+                        <div>
+                            <div class="text-sm font-bold text-slate-900">Anna Nowak</div>
+                            <div class="text-xs text-slate-500">Zakup laptopa i transfer danych</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Opinia 3 -->
+                <div class="bg-white p-7 rounded-2xl border border-slate-200/90 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex text-amber-400 mb-4">
+                            ★★★★★
+                        </div>
+                        <p class="text-slate-700 text-sm leading-relaxed mb-6">
+                            „Świetna pomoc przy wdrożeniu programu WAPRO MAG w naszej firmie – konfiguracja bazy, stanowisk oraz podłączenie drukarki fiskalnej i czytnika kodów przebiegły sprawnie i bez przestojów w pracy sklepu. Fachowe wsparcie!”
+                        </p>
+                    </div>
+                    <div class="flex items-center space-x-3 pt-4 border-t border-slate-100">
+                        <div class="w-10 h-10 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center text-sm">PW</div>
+                        <div>
+                            <div class="text-sm font-bold text-slate-900">Piotr Wiśniewski</div>
+                            <div class="text-xs text-slate-500">Wdrożenie WAPRO MAG i konfiguracja stanowisk</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Zachęta do sprawdzenia wizytówki w Google -->
+            <div class="mt-10 text-center">
+                <a href="https://www.google.com/search?q=ADBEX+Serwis+sprzeda%C5%BC+komputer%C3%B3w+laptop%C3%B3w+Mrok%C3%B3w" target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-2 px-6 py-3 rounded-xl bg-white hover:bg-slate-100 text-slate-800 font-semibold text-sm border border-slate-300 shadow-sm transition-colors">
+                    <span>Zobacz więcej opinii i dodaj własną w Google</span>
+                    <svg class="w-4 h-4 text-cyan-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SEKCJA KONTAKT I DOJAZD ==================== -->
+    <section id="kontakt" class="py-16 md:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14 space-y-4">
+                <span class="text-cyan-600 font-bold text-sm uppercase tracking-wider">Skontaktuj się z nami</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">Kontakt i dojazd do serwisu ADBEX</h2>
+                <p class="text-slate-600 text-base">
+                    Zapraszamy do bezpośredniego kontaktu telefonicznego lub odwiedzenia naszego punktu serwisowego w Mrokowie. Wszelkie naprawy oraz dobór sprzętu realizujemy indywidualnie.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                
+                <!-- Lewa kolumna: Szczegółowe dane kontaktowe ADBEX -->
+                <div class="lg:col-span-6 bg-slate-950 text-white p-7 sm:p-10 rounded-3xl border border-slate-800 shadow-xl flex flex-col justify-between space-y-8">
+                    <div class="space-y-6">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-cyan-400">Dane firmy</span>
+                            <h3 class="text-2xl sm:text-3xl font-extrabold mt-1">ADBEX</h3>
+                            <p class="text-sm text-slate-300 mt-0.5">Serwis, sprzedaż komputerów i wdrożenia WAPRO MAG / Subiekt GT</p>
+                        </div>
+
+                        <div class="space-y-5 text-sm">
+                            <!-- Adres -->
+                            <div class="flex items-start space-x-4">
+                                <div class="w-11 h-11 rounded-xl bg-slate-900 border border-slate-800 text-cyan-400 flex items-center justify-center shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="font-bold text-white text-base">Adres punktu serwisowego</div>
+                                    <div class="text-slate-300 mt-1 text-base leading-relaxed">
+                                        ul. Rejonowa 42B lokal 1<br>
+                                        05-552 Mroków
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Telefon -->
+                            <div class="flex items-start space-x-4">
+                                <div class="w-11 h-11 rounded-xl bg-slate-900 border border-slate-800 text-cyan-400 flex items-center justify-center shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="font-bold text-white text-base">Telefon kontaktowy</div>
+                                    <a href="tel:+48514420030" class="text-cyan-400 hover:underline font-extrabold text-xl block mt-1">514-420-030</a>
+                                    <p class="text-slate-400 text-xs mt-1">Indywidualna wycena napraw oraz dobór sprzętu telefonicznie lub na miejscu w serwisie.</p>
+                                </div>
+                            </div>
+
+                            <!-- Godziny otwarcia -->
+                            <div class="flex items-start space-x-4">
+                                <div class="w-11 h-11 rounded-xl bg-slate-900 border border-slate-800 text-cyan-400 flex items-center justify-center shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="font-bold text-white text-base">Godziny otwarcia i umawianie wizyt</div>
+                                    <div class="text-slate-300 mt-1 leading-relaxed">
+                                        Poniedziałek – Piątek: godz. do uzupełnienia<br>
+                                        <span class="text-xs text-slate-400">Wizyty serwisowe w punkcie oraz wdrożenia WAPRO MAG / Subiekt GT w siedzibie klienta umawiamy telefonicznie pod numerem 514-420-030.</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Wyraźny przycisk połączenia telefonicznego -->
+                    <div class="pt-4 border-t border-slate-800">
+                        <a href="tel:+48514420030" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-extrabold text-base sm:text-lg shadow-lg shadow-cyan-500/25 transition-all transform hover:-translate-y-0.5 flex items-center justify-center space-x-3">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                            </svg>
+                            <span>Zadzwoń teraz: 514-420-030</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Prawa kolumna: Duża interaktywna Mapa Google wyśrodkowana na ul. Rejonowa 42B, 05-552 Mroków -->
+                <div class="lg:col-span-6 rounded-3xl border border-slate-200 bg-slate-100 overflow-hidden shadow-lg flex flex-col min-h-[380px]">
+                    <iframe 
+                        title="Mapa dojazdu do ADBEX - ul. Rejonowa 42B lokal 1, 05-552 Mroków"
+                        src="https://maps.google.com/maps?q=Rejonowa%2042B,%2005-552%20Mrok%C3%B3w&t=&z=16&ie=UTF8&iwloc=&output=embed" 
+                        class="w-full flex-1 min-h-[340px] border-0" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                    <div class="p-4 bg-slate-900 text-center">
+                        <a href="https://www.google.com/maps/search/?api=1&query=Rejonowa+42B,+05-552+Mrok%C3%B3w" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-cyan-400 hover:text-cyan-300 text-sm font-bold transition-colors">
+                            Wyznacz trasę w Google Maps (ul. Rejonowa 42B lokal 1, Mroków)
+                            <svg class="w-4 h-4 ml-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== STOPKA ==================== -->
+    <footer class="bg-slate-950 text-slate-400 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-slate-800/80">
+                <!-- Kolumna 1: Marka i dane adresowe -->
+                <div class="md:col-span-5 space-y-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-white">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"></path>
+                            </svg>
+                        </div>
+                        <span class="text-xl font-extrabold text-white tracking-tight">ADBEX</span>
+                    </div>
+                    <p class="text-sm text-slate-400 max-w-sm leading-relaxed">
+                        ADBEX – Serwis, sprzedaż komputerów i wdrożenia WAPRO MAG / Subiekt GT. Indywidualne wyceny napraw, dobór sprzętu oraz wsparcie IT dla firm.
+                    </p>
+                    <div class="text-sm text-slate-300 space-y-1 pt-1">
+                        <div><strong>Adres:</strong> ul. Rejonowa 42B lokal 1, 05-552 Mroków</div>
+                        <div><strong>Telefon:</strong> <a href="tel:+48514420030" class="text-cyan-400 hover:underline font-semibold">514-420-030</a></div>
+                    </div>
+                </div>
+
+                <!-- Kolumna 2: Szybkie linki -->
+                <div class="md:col-span-3 space-y-3">
+                    <h4 class="text-sm font-bold text-white uppercase tracking-wider">Szybkie linki</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#o-nas" class="hover:text-cyan-400 transition-colors">O firmie ADBEX</a></li>
+                        <li><a href="#uslugi" class="hover:text-cyan-400 transition-colors">Usługi i wdrożenia</a></li>
+                        <li><a href="#sprzedaz" class="hover:text-cyan-400 transition-colors">Sprzedaż sprzętu</a></li>
+                        <li><a href="#opinie" class="hover:text-cyan-400 transition-colors">Opinie klientów</a></li>
+                        <li><a href="#kontakt" class="hover:text-cyan-400 transition-colors">Kontakt i dojazd</a></li>
+                    </ul>
+                </div>
+
+                <!-- Kolumna 3: Zakres działań -->
+                <div class="md:col-span-4 space-y-3">
+                    <h4 class="text-sm font-bold text-white uppercase tracking-wider">Zakres działań</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li>Naprawa laptopów i serwis komputerów PC</li>
+                        <li>Wdrożenia i obsługa WAPRO MAG oraz Subiekt GT</li>
+                        <li>Czyszczenie układów chłodzenia i konserwacja</li>
+                        <li>Instalacja systemów i modernizacja sprzętu</li>
+                        <li>Indywidualny dobór i sprzedaż sprzętu IT</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+                <div>
+                    &copy; <span id="current-year"></span> ADBEX – ul. Rejonowa 42B lokal 1, 05-552 Mroków. Wszelkie prawa zastrzeżone.
+                </div>
+                <div>
+                    Rzetelna diagnostyka • Indywidualna wycena • Gwarancja na usługi
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== SKRYPTY INTERAKTYWNE ==================== -->
+    <script>
+        // 1. Ustawienie bieżącego roku w stopce
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // 2. Obsługa menu mobilnego
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const iconOpen = document.getElementById('menu-icon-open');
+        const iconClose = document.getElementById('menu-icon-close');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function toggleMobileMenu() {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            if (isHidden) {
+                mobileMenu.classList.remove('hidden');
+                iconOpen.classList.add('hidden');
+                iconClose.classList.remove('hidden');
+            } else {
+                mobileMenu.classList.add('hidden');
+                iconOpen.classList.remove('hidden');
+                iconClose.classList.add('hidden');
+            }
+        }
+
+        mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (!mobileMenu.classList.contains('hidden')) {
+                    toggleMobileMenu();
+                }
+            });
+        });
+
+        // 3. Filtrowanie kart w sekcji Sprzedaż Sprzętu
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const productCards = document.querySelectorAll('.product-card');
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Aktualizacja stylów aktywnego przycisku
+                filterButtons.forEach(btn => {
+                    btn.classList.remove('bg-slate-900', 'text-white', 'shadow-sm');
+                    btn.classList.add('bg-slate-100', 'text-slate-700');
+                });
+                button.classList.remove('bg-slate-100', 'text-slate-700');
+                button.classList.add('bg-slate-900', 'text-white', 'shadow-sm');
+
+                const selectedCategory = button.getAttribute('data-filter');
+
+                productCards.forEach(card => {
+                    const cardCategory = card.getAttribute('data-category');
+                    if (selectedCategory === 'all' || selectedCategory === cardCategory) {
+                        card.classList.remove('hidden');
+                        card.classList.remove('animate-fade-in');
+                        void card.offsetWidth; // restart animacji
+                        card.classList.add('animate-fade-in');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
